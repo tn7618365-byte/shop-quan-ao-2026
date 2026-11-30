@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REDWHITE FASHION - Cửa Hàng Thời Trang Online</title>
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d90429;
+            letter-spacing: 1px;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 0 1 400px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 8px 15px;
+            background-color: #d90429;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: #ef233c;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-auth {
+            padding: 6px 12px;
+            border: 1px solid #d90429;
+            border-radius: 4px;
+            color: #d90429;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-auth:hover {
+            background-color: #d90429;
+            color: white;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: #d90429;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- NAVBAR MENU --- */
+        nav {
+            background-color: #d90429;
+        }
+
+        .nav-links {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            padding: 0 20px;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 12px 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .nav-links li a:hover {
+            background-color: #ef233c;
+        }
+
+        /* --- BANNER HERO --- */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-banner h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero-banner p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .btn-shop-now {
+            padding: 10px 25px;
+            background-color: #ffffff;
+            color: #d90429;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-shop-now:hover {
+            transform: scale(1.05);
+            background-color: #f8f9fa;
+        }
+
+        /* --- PRODUCT SECTION --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 30px;
+            position: relative;
+            color: #2b2d42;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #d90429;
+            display: block;
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #2b2d42;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 12px;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #d90429;
+            margin-bottom: 12px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-add-cart, .btn-buy {
+            flex: 1;
+            padding: 8px 0;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-add-cart {
+            background-color: #edf2f4;
+            color: #2b2d42;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #8d99ae;
+            color: white;
+        }
+
+        .btn-buy {
+            background-color: #d90429;
+            color: white;
+        }
+
+        .btn-buy:hover {
+            background-color: #ef233c;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #2b2d42;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #edf2f4;
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 14px;
+            color: #8d99ae;
+            margin-bottom: 8px;
+            list-style: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #3d405b;
+            padding-top: 20px;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #8d99ae;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-banner h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">REDWHITE FASHION</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm sản phẩm quần áo...">
+                <button>Tìm kiếm</button>
+            </div>
+            <div class="user-actions">
+                <a href="#" class="btn-auth">Đăng Nhập</a>
+                <a href="#" class="btn-auth">Đăng Ký</a>
+                <div class="cart-icon" title="Giỏ hàng">
+                    🛒 <span class="cart-badge">3</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU ĐIỀU HƯỚNG -->
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#">Trang Chủ</a></li>
+            <li><a href="#">Thời Trang Nam</a></li>
+            <li><a href="#">Thời Trang Nữ</a></li>
+            <li><a href="#">Áo Sơ Mi & Polo</a></li>
+            <li><a href="#">Quần Jeans & Kaki</a></li>
+            <li><a href="#">Giảm Giá Hot</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero-banner">
+        <h1>Bộ Sưu Tập Thời Trang Mới 2026</h1>
+        <p>Phong cách trẻ trung, chất liệu cao cấp, ưu đãi lên tới 40%</p>
+        <a href="#products" class="btn-shop-now">Khám Phá Ngay</a>
+    </section>
+
+    <!-- DANH SÁCH SẢN PHẨM -->
+    <main class="main-container" id="products">
+        <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+        
+        <div class="product-grid">
+            <!-- Sản phẩm 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=500&q=80" alt="Áo Thun Nam" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Áo Thun Cotton Premium</div>
+                    <div class="product-desc">Thấm hút mồ hôi tốt, co giãn 4 chiều, dáng chuẩn.</div>
+                    <div class="product-price">199.000đ</div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart">Thêm giỏ</button>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=500&q=80" alt="Áo Polo Nam" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Áo Polo Nam Cổ Bẻ</div>
+                    <div class="product-desc">Phong cách thể thao lịch lãm, vải cá sấu co giãn.</div>
+                    <div class="product-price">280.000đ</div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart">Thêm giỏ</button>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=500&q=80" alt="Áo Sơ Mi Nam" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Áo Sơ Mi Trắng Công Sở</div>
+                    <div class="product-desc">Chất liệu lụa nến chống nhăn, phom tay dài thanh lịch.</div>
+                    <div class="product-price">350.000đ</div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart">Thêm giỏ</button>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 4 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80" alt="Quần Jeans Nam" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Quần Jeans Slimfit Đen</div>
+                    <div class="product-desc">Vải denim co giãn, bền màu, dễ phối đồ hàng ngày.</div>
+                    <div class="product-price">420.000đ</div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart">Thêm giỏ</button>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>REDWHITE FASHION</h4>
+                <p>Thương hiệu thời trang ứng dụng dành cho giới trẻ năng động.</p>
+                <p>Địa chỉ: Đường Nguyễn Viết Xuân, TP. Vinh, Nghệ An</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ Trợ Khách Hàng</h4>
+                <ul>
+                    <li><a href="#">Hướng dẫn mua hàng</a></li>
+                    <li><a href="#">Chính sách đổi trả 30 ngày</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liên Hệ</h4>
+                <p>Hotline: 0987.654.321</p>
+                <p>Email: hotro@redwhitefashion.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 REDWHITE FASHION. Tất cả quyền được bảo lưu.
+        </div>
+    </footer>
+
+</body>
+</html>
