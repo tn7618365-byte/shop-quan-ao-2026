@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web mua bán trang phục online - Đỏ & Trắng</title>
+    <title>REDWHITE FASHION - web bán đồ online REDWHITE FASHION</title>
     <style>
         :root {
             --red-main: #c81e2b;
@@ -54,22 +54,23 @@
         }
 
         .brand {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand-title {
             font-size: 1.25rem;
             font-weight: 800;
             color: var(--white);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            letter-spacing: 0.5px;
         }
 
-        .brand-badge {
-            background: var(--white);
-            color: var(--red-main);
-            padding: 3px 8px;
-            border-radius: 99px;
-            font-size: 0.75rem;
-            font-weight: bold;
+        .brand-desc {
+            font-size: 0.8rem;
+            color: #ffe4e6;
+            font-weight: 500;
         }
 
         .nav-links {
@@ -160,15 +161,16 @@
             margin-bottom: 4px;
         }
 
-        .form-group input, .form-group select {
+        .form-group input, .form-group select, .form-group textarea {
             width: 100%;
             padding: 9px 12px;
             border: 1.5px solid var(--red-border);
             border-radius: 6px;
             outline: none;
+            font-family: inherit;
         }
 
-        .form-group input:focus {
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             border-color: var(--red-main);
         }
 
@@ -186,6 +188,59 @@
 
         .btn-red:hover {
             background: var(--red-dark);
+        }
+
+        /* ĐỊA CHỈ GIAO HÀNG TRÊN TRANG CHỦ */
+        .address-banner {
+            background: var(--white);
+            border: 1.5px solid var(--red-border);
+            border-left: 5px solid var(--red-main);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .address-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .address-text {
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        .address-text b {
+            color: var(--red-dark);
+        }
+
+        .btn-outline-red {
+            background: var(--red-soft);
+            color: var(--red-dark);
+            border: 1px solid var(--red-border);
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-outline-red:hover {
+            background: var(--red-main);
+            color: var(--white);
+        }
+
+        .address-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--red-border);
         }
 
         /* SEARCH BAR & DROPDOWN */
@@ -364,7 +419,7 @@
         }
 
         .product-img-box {
-            height: 260px;
+            height: 250px;
             background: #fff5f5;
             width: 100%;
             overflow: hidden;
@@ -418,10 +473,33 @@
             font-size: 0.8rem;
         }
 
+        .rating-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
         .rating {
             color: #f59e0b;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 700;
+        }
+
+        .btn-view-reviews {
+            background: var(--red-soft);
+            color: var(--red-dark);
+            border: 1px solid var(--red-border);
+            border-radius: 5px;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-view-reviews:hover {
+            background: var(--red-main);
+            color: var(--white);
         }
 
         /* CHỌN SIZE & SỐ LƯỢNG TRÊN THẺ SẢN PHẨM */
@@ -533,13 +611,79 @@
             border: 1px solid var(--red-border);
         }
 
-        /* REVIEWS BOX */
-        .reviews-box {
-            margin-top: 4px;
-            border-top: 1px dashed var(--red-border);
-            padding-top: 6px;
-            font-size: 0.78rem;
+        /* MỤC RIÊNG: ĐÁNH GIÁ SẢN PHẨM & VIẾT ĐÁNH GIÁ KHÁCH HÀNG */
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+            margin-top: 12px;
+        }
+
+        .selected-product-banner {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .selected-product-banner img {
+            width: 72px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--red-border);
+            background: var(--white);
+            flex-shrink: 0;
+        }
+
+        .review-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .review-card-item {
+            background: var(--bg-page);
+            border: 1px solid var(--red-border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .review-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .review-customer-name {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .review-stars {
+            color: #f59e0b;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .review-body {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.45;
+        }
+
+        .review-date {
+            font-size: 0.76rem;
             color: var(--text-muted);
+            margin-top: 6px;
         }
 
         /* TIMELINE TIẾN ĐỘ GIAO HÀNG */
@@ -636,13 +780,14 @@
 
         .size-pill {
             display: inline-block;
-            background: var(--red-soft);
+            background: var(--white);
             color: var(--red-dark);
             border: 1px solid var(--red-border);
             padding: 2px 8px;
             border-radius: 99px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
+            margin-left: 4px;
         }
 
         .btn-del {
@@ -676,8 +821,8 @@
     <header>
         <div class="navbar">
             <div class="brand" onclick="navigate('home')">
-                <span>Web mua bán trang phục online</span>
-                <span class="brand-badge">ĐỎ & TRẮNG</span>
+                <span class="brand-title">REDWHITE FASHION</span>
+                <span class="brand-desc">web bán đồ online REDWHITE FASHION</span>
             </div>
             <div class="nav-links" id="main-nav"></div>
         </div>
@@ -714,11 +859,11 @@
                 <form onsubmit="handleRegister(event)">
                     <div class="form-group">
                         <label>Họ và tên</label>
-                        <input type="text" id="reg-name" placeholder="Nguyễn Thị Thùy Dung" required>
+                        <input type="text" id="reg-name" placeholder="Nguyen Van An" required>
                     </div>
                     <div class="form-group">
                         <label>Email</label>
-                        <input type="email" id="reg-email" placeholder="dung@example.com" required>
+                        <input type="email" id="reg-email" placeholder="an@gmail.com" required>
                     </div>
                     <div class="form-group">
                         <label>Mật khẩu</label>
@@ -731,6 +876,33 @@
 
         <!-- 2. TRANG CHỦ BÁN HÀNG -->
         <div id="screen-home" class="hidden">
+
+            <!-- ĐỊA CHỈ GIAO HÀNG CỦA NGƯỜI MUA -->
+            <div class="address-banner">
+                <div class="address-summary">
+                    <div class="address-text" id="home-address-display"></div>
+                    <button type="button" class="btn-outline-red" onclick="toggleAddressEditor()">Sửa địa chỉ giao hàng</button>
+                </div>
+                <form id="home-address-form" class="address-form-grid hidden" onsubmit="saveShippingAddress(event)">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Họ tên người nhận</label>
+                        <input type="text" id="addr-name" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Số điện thoại</label>
+                        <input type="text" id="addr-phone" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0; grid-column: 1 / -1;">
+                        <label>Địa chỉ giao hàng chi tiết (Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành)</label>
+                        <input type="text" id="addr-detail" required placeholder="VD: Khối 1, Phường Trường Vinh, Tỉnh Nghệ An">
+                    </div>
+                    <div style="grid-column: 1 / -1; display:flex; gap:8px; justify-content:flex-end;">
+                        <button type="button" class="btn-outline-red" onclick="toggleAddressEditor(false)">Hủy</button>
+                        <button type="submit" class="btn-red" style="width:auto; padding:8px 18px;">Lưu địa chỉ</button>
+                    </div>
+                </form>
+            </div>
+
             <div class="search-section">
                 <div class="search-wrapper">
                     <div class="search-box">
@@ -765,20 +937,76 @@
             <div class="grid" id="grid-sale"></div>
         </div>
 
-        <!-- 3. TRANG GIỎ HÀNG -->
+        <!-- 3. MỤC RIÊNG: ĐÁNH GIÁ SẢN PHẨM & VIẾT ĐÁNH GIÁ KHÁCH HÀNG -->
+        <div id="screen-reviews" class="hidden">
+            <div class="panel" style="margin-bottom: 18px;">
+                <h2>Đánh giá sản phẩm</h2>
+                <div class="form-group">
+                    <label>Chọn sản phẩm cần xem &amp; đánh giá</label>
+                    <select id="review-product-select" onchange="selectReviewProduct(parseInt(this.value, 10))"></select>
+                </div>
+                <div id="review-selected-product-info" class="selected-product-banner"></div>
+            </div>
+
+            <div class="reviews-layout">
+                <!-- CỘT TRÁI: DANH SÁCH ĐÁNH GIÁ CỦA KHÁCH HÀNG -->
+                <div class="panel">
+                    <h2>Đánh giá của khách hàng</h2>
+                    <div id="review-customer-list" class="review-feed"></div>
+                </div>
+
+                <!-- CỘT PHẢI: VIẾT ĐÁNH GIÁ KHÁCH HÀNG -->
+                <div class="panel">
+                    <h2>Viết đánh giá khách hàng</h2>
+                    <form onsubmit="handleSubmitCustomerReview(event)">
+                        <div class="form-group">
+                            <label>Tên khách hàng</label>
+                            <input type="text" id="rev-form-name" required placeholder="Nhập tên của bạn">
+                        </div>
+                        <div class="form-group">
+                            <label>Số sao đánh giá</label>
+                            <select id="rev-form-stars">
+                                <option value="5">★★★★★ (5 sao - Rất hài lòng)</option>
+                                <option value="4">★★★★☆ (4 sao - Hài lòng)</option>
+                                <option value="3">★★★☆☆ (3 sao - Bình thường)</option>
+                                <option value="2">★★☆☆☆ (2 sao - Không như kỳ vọng)</option>
+                                <option value="1">★☆☆☆☆ (1 sao - Kém)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Size đã mua</label>
+                            <select id="rev-form-size">
+                                <option value="S">Size S</option>
+                                <option value="M" selected>Size M</option>
+                                <option value="L">Size L</option>
+                                <option value="XL">Size XL</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nội dung đánh giá của khách hàng</label>
+                            <textarea id="rev-form-content" rows="4" required placeholder="Viết cảm nhận của bạn về chất liệu, màu sắc, form dáng và giao hàng..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-red">Gửi đánh giá khách hàng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. TRANG GIỎ HÀNG -->
         <div id="screen-cart" class="panel hidden">
             <h2>Giỏ hàng của bạn</h2>
+            <div id="cart-address-box" class="address-banner" style="margin-bottom:14px;"></div>
             <div id="cart-table-wrapper"></div>
         </div>
 
-        <!-- 4. TRANG LỊCH SỬ MUA HÀNG & TIẾN ĐỘ GIAO HÀNG -->
+        <!-- 5. TRANG LỊCH SỬ MUA HÀNG & TIẾN ĐỘ GIAO HÀNG -->
         <div id="screen-history" class="panel hidden">
             <h2>Lịch sử mua hàng &amp; Tiến độ giao hàng</h2>
             <div id="history-content"></div>
             <div id="tracking-detail-container"></div>
         </div>
 
-        <!-- 5. TRANG NHÀ CUNG CẤP -->
+        <!-- 6. TRANG NHÀ CUNG CẤP -->
         <div id="screen-supplier" class="hidden">
             <div class="panel" style="margin-bottom: 20px;">
                 <h2>Kênh Nhà Cung Cấp - Đăng Sản Phẩm Mới</h2>
@@ -840,16 +1068,22 @@
     </div>
 
     <footer>
-        Web mua bán trang phục online • Tông màu Đỏ & Trắng • Hỗ trợ chọn Size &amp; Số lượng đặt hàng
+        web bán đồ online REDWHITE FASHION
     </footer>
 
     <script>
         const AVAILABLE_SIZES = ["S", "M", "L", "XL"];
         let currentUser = null;
-        // cart lưu theo khóa "productId__SIZE", ví dụ: "1__M": 2
         let cart = {};
         let orderHistory = [];
         let allProducts = [];
+        let activeReviewProductId = 1;
+
+        let shippingAddress = {
+            name: "Nguyễn Thị Thùy Dung",
+            phone: "0912 345 678",
+            detail: "Khối 1, Phường Trường Vinh, Tỉnh Nghệ An"
+        };
 
         const realProductCatalog = [
             {
@@ -973,11 +1207,10 @@
         }
 
         function generate200Products() {
-            const reviewsList = [
-                "Vải mặc siêu mát, đúng như mô tả!",
-                "Màu sắc nổi bật, tôn dáng lắm.",
-                "Giao hàng nhanh, vừa vặn không cần sửa.",
-                "Chất liệu dày dặn, mặc lên sang trọng."
+            const sampleReviews = [
+                { author: "Minh Anh", rating: 5, size: "M", comment: "Vải mặc siêu mát, đúng như mô tả!", date: "02/12/2026" },
+                { author: "Hoàng Nam", rating: 5, size: "L", comment: "Màu sắc nổi bật, tôn dáng lắm.", date: "04/12/2026" },
+                { author: "Lan Phương", rating: 4, size: "S", comment: "Giao hàng nhanh, vừa vặn không cần sửa.", date: "05/12/2026" }
             ];
 
             const sections = ["new", "bestseller", "sale"];
@@ -990,6 +1223,7 @@
                 const isSale = sec === 'sale';
                 const disc = isSale ? Math.floor(Math.random() * 20) + 10 : 0;
                 const curPrice = isSale ? Math.floor(basePrice * (100 - disc) / 100) : basePrice;
+                const initialRev = sampleReviews[i % sampleReviews.length];
 
                 list.push({
                     id: i,
@@ -999,17 +1233,167 @@
                     price: curPrice,
                     oldPrice: isSale ? basePrice : 0,
                     discount: isSale ? `-${disc}%` : "",
-                    rating: (4.2 + Math.random() * 0.7).toFixed(1),
-                    reviewsCount: Math.floor(Math.random() * 50) + 10,
-                    reviewText: reviewsList[i % reviewsList.length],
                     img: item.img,
                     netImg: item.netImg,
                     fallback: item.fallback,
                     selectedSize: "M",
-                    selectedQty: 1
+                    selectedQty: 1,
+                    reviews: [
+                        { ...initialRev },
+                        {
+                            author: i % 2 === 0 ? "Thanh Thảo" : "Tuấn Kiệt",
+                            rating: i % 2 === 0 ? 5 : 4,
+                            size: i % 2 === 0 ? "M" : "XL",
+                            comment: "Chất liệu dày dặn, mặc lên sang trọng.",
+                            date: "06/12/2026"
+                        }
+                    ]
                 });
             }
             return list;
+        }
+
+        function getAvgRating(p) {
+            if (!p.reviews || p.reviews.length === 0) return "5.0";
+            const sum = p.reviews.reduce((acc, r) => acc + Number(r.rating || 5), 0);
+            return (sum / p.reviews.length).toFixed(1);
+        }
+
+        function renderAddressBanner() {
+            const displayEl = document.getElementById('home-address-display');
+            if (displayEl) {
+                displayEl.innerHTML = `
+                    <div>📍 <b>Địa chỉ giao hàng của người mua:</b> ${shippingAddress.name} (${shippingAddress.phone}) — <span>${shippingAddress.detail}</span></div>
+                `;
+            }
+
+            const cartAddrEl = document.getElementById('cart-address-box');
+            if (cartAddrEl) {
+                cartAddrEl.innerHTML = `
+                    <div class="address-summary">
+                        <div class="address-text">
+                            📍 <b>Giao tới:</b> ${shippingAddress.name} (${shippingAddress.phone}) — <span>${shippingAddress.detail}</span>
+                        </div>
+                        <button type="button" class="btn-outline-red" onclick="navigate('home'); setTimeout(() => toggleAddressEditor(true), 50);">Đổi địa chỉ</button>
+                    </div>
+                `;
+            }
+        }
+
+        function toggleAddressEditor(forceOpen) {
+            const formEl = document.getElementById('home-address-form');
+            if (!formEl) return;
+            const willOpen = typeof forceOpen === 'boolean' ? forceOpen : formEl.classList.contains('hidden');
+            if (willOpen) {
+                document.getElementById('addr-name').value = shippingAddress.name;
+                document.getElementById('addr-phone').value = shippingAddress.phone;
+                document.getElementById('addr-detail').value = shippingAddress.detail;
+                formEl.classList.remove('hidden');
+            } else {
+                formEl.classList.add('hidden');
+            }
+        }
+
+        function saveShippingAddress(e) {
+            e.preventDefault();
+            shippingAddress = {
+                name: document.getElementById('addr-name').value.trim(),
+                phone: document.getElementById('addr-phone').value.trim(),
+                detail: document.getElementById('addr-detail').value.trim()
+            };
+            renderAddressBanner();
+            toggleAddressEditor(false);
+            alert("Đã lưu địa chỉ giao hàng của người mua!");
+        }
+
+        /* MỤC RIÊNG: ĐÁNH GIÁ SẢN PHẨM & VIẾT ĐÁNH GIÁ KHÁCH HÀNG */
+        function openReviewSectionForProduct(productId) {
+            activeReviewProductId = productId;
+            navigate('reviews');
+        }
+
+        function renderReviewsScreen() {
+            const selectEl = document.getElementById('review-product-select');
+            if (!selectEl) return;
+
+            if (!allProducts.some(x => x.id === activeReviewProductId) && allProducts.length > 0) {
+                activeReviewProductId = allProducts[0].id;
+            }
+
+            selectEl.innerHTML = allProducts.map(p =>
+                `<option value="${p.id}" ${p.id === activeReviewProductId ? 'selected' : ''}>${p.name} — ★ ${getAvgRating(p)} (${p.reviews.length} đánh giá)</option>`
+            ).join('');
+
+            const nameInput = document.getElementById('rev-form-name');
+            if (nameInput && !nameInput.value.trim()) {
+                nameInput.value = currentUser ? currentUser.name : shippingAddress.name;
+            }
+
+            renderSelectedProductReviewDetails();
+        }
+
+        function selectReviewProduct(productId) {
+            activeReviewProductId = productId;
+            renderSelectedProductReviewDetails();
+        }
+
+        function renderSelectedProductReviewDetails() {
+            const p = allProducts.find(x => x.id === activeReviewProductId);
+            if (!p) return;
+
+            const infoEl = document.getElementById('review-selected-product-info');
+            const listEl = document.getElementById('review-customer-list');
+
+            infoEl.innerHTML = `
+                <img src="${p.img}" alt="${p.name}" onerror="handleImgError(this, '${p.netImg}', '${p.fallback}')">
+                <div>
+                    <div style="font-weight:800; font-size:1rem; color:var(--text-dark);">${p.name}</div>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin:2px 0;">Danh mục: <b>${p.category}</b> • Giá: <b style="color:var(--red-main);">${p.price.toLocaleString('vi-VN')}đ</b></div>
+                    <div class="rating">★ ${getAvgRating(p)} / 5 (${p.reviews.length} đánh giá của khách hàng)</div>
+                </div>
+            `;
+
+            if (!p.reviews || p.reviews.length === 0) {
+                listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Chưa có đánh giá nào cho sản phẩm này. Hãy là khách hàng đầu tiên viết đánh giá!</p>`;
+                return;
+            }
+
+            listEl.innerHTML = p.reviews.map(r => {
+                const starsText = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+                return `
+                    <div class="review-card-item">
+                        <div class="review-item-header">
+                            <span class="review-customer-name">${r.author} <span class="size-pill">Size ${r.size}</span></span>
+                            <span class="review-stars">${starsText} (${r.rating}/5)</span>
+                        </div>
+                        <div class="review-body">${r.comment}</div>
+                        <div class="review-date">Ngày đánh giá: ${r.date}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleSubmitCustomerReview(e) {
+            e.preventDefault();
+            const p = allProducts.find(x => x.id === activeReviewProductId);
+            if (!p) return;
+
+            const author = document.getElementById('rev-form-name').value.trim();
+            const rating = parseInt(document.getElementById('rev-form-stars').value, 10);
+            const size = document.getElementById('rev-form-size').value;
+            const comment = document.getElementById('rev-form-content').value.trim();
+
+            p.reviews.unshift({
+                author,
+                rating,
+                size,
+                comment,
+                date: new Date().toLocaleDateString('vi-VN')
+            });
+
+            document.getElementById('rev-form-content').value = "";
+            renderReviewsScreen();
+            alert("Đã đăng đánh giá của khách hàng thành công!");
         }
 
         function setProductSize(productId, size, btnEl) {
@@ -1045,14 +1429,21 @@
                 screenId = 'auth';
             }
 
-            ['auth', 'home', 'cart', 'history', 'supplier'].forEach(s => {
+            ['auth', 'home', 'reviews', 'cart', 'history', 'supplier'].forEach(s => {
                 document.getElementById('screen-' + s).classList.add('hidden');
             });
 
             document.getElementById('screen-' + screenId).classList.remove('hidden');
 
-            if (screenId === 'home') renderHomeProducts();
-            if (screenId === 'cart') renderCart();
+            if (screenId === 'home') {
+                renderAddressBanner();
+                renderHomeProducts();
+            }
+            if (screenId === 'reviews') renderReviewsScreen();
+            if (screenId === 'cart') {
+                renderAddressBanner();
+                renderCart();
+            }
             if (screenId === 'history') renderHistory();
             if (screenId === 'supplier') renderSupplierTable();
         }
@@ -1069,6 +1460,7 @@
             if (currentUser.role === 'customer') {
                 nav.innerHTML = `
                     <button class="nav-btn" onclick="navigate('home')">Trang chủ mua sắm</button>
+                    <button class="nav-btn" onclick="navigate('reviews')">Đánh giá sản phẩm</button>
                     <button class="nav-btn" onclick="navigate('history')">Lịch sử &amp; Tiến độ giao hàng</button>
                     <button class="cart-btn" onclick="navigate('cart')">
                         Giỏ hàng <span class="cart-badge">${cartCount}</span>
@@ -1079,6 +1471,7 @@
             } else {
                 nav.innerHTML = `
                     <button class="nav-btn" onclick="navigate('supplier')">Kênh Nhà Cung Cấp</button>
+                    <button class="nav-btn" onclick="navigate('reviews')">Đánh giá sản phẩm</button>
                     <button class="nav-btn" onclick="navigate('home')">Xem trang bán hàng</button>
                     <span style="font-size:0.85rem; color:#fff; margin-left:8px;">Nhà cung cấp: <b>${currentUser.name}</b></span>
                     <button class="nav-btn" onclick="handleLogout()" style="background:rgba(0,0,0,0.2);">Đăng xuất</button>
@@ -1099,6 +1492,7 @@
             e.preventDefault();
             const name = document.getElementById('reg-name').value;
             currentUser = { name: name, role: 'customer' };
+            shippingAddress.name = name;
             alert("Đăng ký thành công!");
             updateHeaderNav();
             navigate('home');
@@ -1205,6 +1599,8 @@
                 `<button type="button" class="size-chip ${p.selectedSize === sz ? 'active' : ''}" onclick="setProductSize(${p.id}, '${sz}', this)">${sz}</button>`
             ).join('');
 
+            const avgRate = getAvgRating(p);
+
             return `
                 <div class="product-card">
                     ${p.discount ? `<div class="badge">${p.discount}</div>` : ''}
@@ -1213,7 +1609,10 @@
                     </div>
                     <div class="product-info">
                         <div class="product-title">${p.name}</div>
-                        <div class="rating">★ ${p.rating} (${p.reviewsCount} đánh giá)</div>
+                        <div class="rating-row">
+                            <span class="rating">★ ${avgRate} (${p.reviews.length} đánh giá)</span>
+                            <button type="button" class="btn-view-reviews" onclick="openReviewSectionForProduct(${p.id})">Xem đánh giá</button>
+                        </div>
                         <div class="price-row">
                             <span class="price">${p.price.toLocaleString('vi-VN')}đ</span>
                             ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString('vi-VN')}đ</span>` : ''}
@@ -1234,7 +1633,6 @@
                             </div>
                         </div>
 
-                        <div class="reviews-box">💬 <i>"${p.reviewText}"</i></div>
                         <div class="card-actions">
                             <button type="button" class="btn-sm btn-add-cart" onclick="addToCart(${p.id})">+ Giỏ hàng</button>
                             <button type="button" class="btn-sm btn-buy-now" onclick="buyNow(${p.id})">Mua ngay</button>
@@ -1348,6 +1746,7 @@
                 date: new Date().toLocaleString('vi-VN'),
                 itemsCount: itemsCount,
                 total: totalAmount,
+                address: `${shippingAddress.name} (${shippingAddress.phone}) - ${shippingAddress.detail}`,
                 step: 2
             };
             orderHistory.unshift(newOrder);
@@ -1362,9 +1761,10 @@
             document.getElementById('tracking-detail-container').innerHTML = '';
 
             if (orderHistory.length === 0) {
+                const defaultAddr = `${shippingAddress.name} (${shippingAddress.phone}) - ${shippingAddress.detail}`;
                 orderHistory = [
-                    { id: "DH982314", date: "03/12/2026, 14:20", itemsCount: 2, total: 680000, step: 3 },
-                    { id: "DH554109", date: "28/11/2026, 09:15", itemsCount: 1, total: 345000, step: 4 }
+                    { id: "DH982314", date: "03/12/2026, 14:20", itemsCount: 2, total: 680000, address: defaultAddr, step: 3 },
+                    { id: "DH554109", date: "28/11/2026, 09:15", itemsCount: 1, total: 345000, address: defaultAddr, step: 4 }
                 ];
             }
 
@@ -1373,6 +1773,7 @@
                     <td><b>${o.id}</b></td>
                     <td>${o.date}</td>
                     <td>${o.itemsCount} trang phục</td>
+                    <td style="font-size:0.82rem; color:var(--text-muted); max-width:240px;">${o.address || shippingAddress.detail}</td>
                     <td style="color:var(--red-main); font-weight:bold;">${o.total.toLocaleString('vi-VN')}đ</td>
                     <td>
                         <button type="button" class="tab-btn" onclick="showOrderTracking(${idx})">Xem tiến độ giao hàng 🚚</button>
@@ -1382,7 +1783,7 @@
 
             container.innerHTML = `
                 <table>
-                    <thead><tr><th>Mã đơn hàng</th><th>Thời gian đặt</th><th>Số lượng</th><th>Tổng tiền</th><th>Thao tác</th></tr></thead>
+                    <thead><tr><th>Mã đơn hàng</th><th>Thời gian đặt</th><th>Số lượng</th><th>Địa chỉ giao</th><th>Tổng tiền</th><th>Thao tác</th></tr></thead>
                     <tbody>${rows}</tbody>
                 </table>
             `;
@@ -1408,6 +1809,7 @@
                 <div class="tracking-modal">
                     <h3 style="color:var(--red-main);">Trạng thái đơn hàng: ${order.id}</h3>
                     <p style="font-size:0.85rem; color:var(--text-muted);">Đơn vị vận chuyển: <b>NhanhExpress</b> • Mã vận đơn: <b>NX8829102VN</b></p>
+                    <p style="font-size:0.85rem; margin-top:4px;">📍 <b>Địa chỉ nhận:</b> ${order.address || shippingAddress.detail}</p>
 
                     <div class="timeline">
                         <div class="timeline-progress" style="width: ${progressWidth}%;"></div>
@@ -1441,14 +1843,14 @@
                 price: price,
                 oldPrice: 0,
                 discount: "",
-                rating: "5.0",
-                reviewsCount: 1,
-                reviewText: "Sản phẩm mới ra mắt!",
                 img: customImg || defaultItem.img,
                 netImg: customImg || defaultItem.netImg,
                 fallback: defaultItem.fallback,
                 selectedSize: "M",
-                selectedQty: 1
+                selectedQty: 1,
+                reviews: [
+                    { author: "REDWHITE FASHION", rating: 5, size: "M", comment: "Sản phẩm mới ra mắt!", date: new Date().toLocaleDateString('vi-VN') }
+                ]
             });
 
             document.getElementById('sp-img').value = '';
@@ -1470,6 +1872,7 @@
         }
 
         allProducts = generate200Products();
+        renderAddressBanner();
         updateHeaderNav();
     </script>
 </body>
